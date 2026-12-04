@@ -1,15 +1,9 @@
 import { ignition } from './server'
-import dotenv from 'dotenv'
-
-const envConfig = dotenv.config()
-
-if (envConfig.error) {
-  throw envConfig.error
-}
 
 const PORT = process.env.PORT
 const server = ignition()
 
-server.listen(PORT, () => {
+// Accept bindings from all local network interfaces, not just the host
+server.listen(PORT, "0.0.0.0", () => {
   console.log('Listening on port', PORT)
 })
