@@ -6,12 +6,10 @@ import path from 'node:path'
 export default defineConfig(() => {
   return {
     plugins: [react()],
-    
     resolve: {
       alias: {
         "@": path.join(import.meta.dirname, "./src")
       }
     }
-
   }
 })

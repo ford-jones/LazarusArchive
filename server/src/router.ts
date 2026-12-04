@@ -4,24 +4,17 @@ import { BlogPost, ChangeLog } from "../types"
 
 import { StatusCodes } from "http-status-codes"
 import express from "express"
-import dotenv from "dotenv"
-dotenv.config()
 
 export const router: express.Router = express.Router()
 
 router.use((req, res, next) => {
-    res.append('access-control-allow-origin', "*");
-    res.append('access-control-allow-methods', 'GET,PUT,POST,PATCH,DELETE,OPTIONS');
-    res.append('access-control-allow-headers', 'access-control-allow-origin, Content-Type');
+    res.append('Access-Control-Allow-Methods', 'GET,POST');
     next();
 })
 
 router.get("/getAllPosts", async (req, res): Promise<void> => {
     const database = await db()
     const data = await database.getAll("posts")
-
-    // const scanDocs: FindCursor<WithId<Document>> = data.map((blogPost: WithId<Document>) => blogPost)
-    // const documents: Array<WithId<Document>> = await scanDocs.toArray()
 
     res.status(StatusCodes.OK).json(data)
 })
@@ -30,26 +23,23 @@ router.get("/getAllChangeLogs", async (req, res): Promise<void> => {
     const database = await db()
     const data = await database.getAll("changeLogs")
 
-    // const scanDocs: FindCursor<WithId<Document>> = data.map((blogPost: WithId<Document>) => blogPost)
-    // const documents: Array<WithId<Document>> = await scanDocs.toArray()
-
     res.status(StatusCodes.OK).json(data)
 })
 
-router.post("/addPost", async (req, res): Promise<void> => {
-    const database = await db()
+// router.post("/addPost", async (req, res): Promise<void> => {
+//     const database = await db()
     
-    const data: BlogPost = req.body
-    const result = await database.addDocument("posts", data)
+//     const data: BlogPost = req.body
+//     const result = await database.addDocument("posts", data)
 
-    res.status(StatusCodes.OK).json(result)
-})
+//     res.status(StatusCodes.OK).json(result)
+// })
 
-router.post("/addChangeLog", async (req, res): Promise<void> => {
-    const database = await db()
+// router.post("/addChangeLog", async (req, res): Promise<void> => {
+//     const database = await db()
     
-    const data: ChangeLog = req.body
-    const result = await database.addDocument("changeLogs", {...data, date: new Date().toISOString()})
+//     const data: ChangeLog = req.body
+//     const result = await database.addDocument("changeLogs", {...data, date: new Date().toISOString()})
 
-    res.status(StatusCodes.OK).json(result)
-})
+//     res.status(StatusCodes.OK).json(result)
+// })
