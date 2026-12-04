@@ -12,9 +12,6 @@ import {
     CollectionData
 } from "../types"
 
-import * as dotenv from "dotenv"
-dotenv.config()
-
 export const db = async (): Promise<DatabaseManager> => {
     const uri = process.env.MONGODB_CONNECTION as string
     

@@ -1,7 +1,5 @@
 import express from "express"
-import * as dotenv from "dotenv"
 import { router } from "./router"
-dotenv.config()
 
 export const ignition = (): express.Express => {
     const server: express.Express = express()
